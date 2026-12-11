@@ -1,0 +1,83 @@
+/* ===== Cores da logo ===== */
+:root{
+  --pink:#f80a6a;
+  --pink-dark:#c90555;
+  --pink-soft:#fc96be;
+  --pink-line:#fed1e5;
+  --bg:#fff4fa;
+  --white:#fff;
+  --text:#5a2039;
+  --script:"Dancing Script","Segoe Script",cursive;
+  --sans:"Fredoka","Trebuchet MS",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font-family:var(--sans);background:var(--bg) url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240' opacity='.22'><path transform='translate(30 40) rotate(-15) scale(0.18) translate(-50 -50)' fill='%23fc96be' d='M50 88C20 68 4 50 4 31C4 16 15 7 28 7c9 0 18 5 22 15C54 12 63 7 72 7c13 0 24 9 24 24c0 19-16 37-46 57z'/><path transform='translate(150 20) rotate(20) scale(0.1) translate(-50 -50)' fill='%23fc96be' d='M50 88C20 68 4 50 4 31C4 16 15 7 28 7c9 0 18 5 22 15C54 12 63 7 72 7c13 0 24 9 24 24c0 19-16 37-46 57z'/><path transform='translate(105 125) rotate(12) scale(0.13) translate(-50 -50)' fill='%23fc96be' d='M50 88C20 68 4 50 4 31C4 16 15 7 28 7c9 0 18 5 22 15C54 12 63 7 72 7c13 0 24 9 24 24c0 19-16 37-46 57z'/><path transform='translate(200 160) rotate(-10) scale(0.22) translate(-50 -50)' fill='%23fc96be' d='M50 88C20 68 4 50 4 31C4 16 15 7 28 7c9 0 18 5 22 15C54 12 63 7 72 7c13 0 24 9 24 24c0 19-16 37-46 57z'/><path transform='translate(40 195) rotate(8) scale(0.09) translate(-50 -50)' fill='%23fc96be' d='M50 88C20 68 4 50 4 31C4 16 15 7 28 7c9 0 18 5 22 15C54 12 63 7 72 7c13 0 24 9 24 24c0 19-16 37-46 57z'/><path transform='translate(215 70) rotate(-20) scale(0.08) translate(-50 -50)' fill='%23fc96be' d='M50 88C20 68 4 50 4 31C4 16 15 7 28 7c9 0 18 5 22 15C54 12 63 7 72 7c13 0 24 9 24 24c0 19-16 37-46 57z'/></svg>");color:var(--text);min-height:100vh;padding:16px}
+
+/* ===== Barra do topo ===== */
+body{padding-top:0}
+header{margin:0 -16px 28px;height:96px;display:flex;align-items:center;justify-content:center;
+  background:var(--white);border-bottom:1px solid var(--pink-line);box-shadow:0 4px 18px rgba(248,10,106,.07)}
+.logo{display:block;height:68px;width:auto}
+#toggle{position:absolute;top:30px;right:20px;z-index:2}
+@media (max-width:600px){header{height:80px;justify-content:flex-start;padding-left:16px}.logo{height:54px}#toggle{top:22px;right:12px}}
+main{max-width:1060px;margin:8px auto 32px;display:grid;gap:32px;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}
+main.solo{grid-template-columns:minmax(0,640px);justify-content:center}
+@media (max-width:860px){main,main.solo{grid-template-columns:minmax(0,1fr)}}
+
+.card{position:relative;background:var(--white);border-radius:36px;padding:28px 24px;margin-top:48px;
+  border:2px solid var(--pink-soft);outline:1px solid var(--pink-line);outline-offset:7px;
+  box-shadow:0 20px 44px rgba(248,10,106,.12)}
+.hanger{position:absolute;width:130px;height:65px;top:-56px;left:50%;transform:translateX(-50%)}
+
+/* ===== Palco ===== */
+.stage{text-align:center}
+h1{font-family:var(--script);color:var(--pink);font-size:clamp(2.4rem,8vw,3.8rem);line-height:1.1}
+.tagline{font-size:.8rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--pink-dark)}
+.display{margin:20px auto 0;max-width:440px;min-height:68px;display:flex;align-items:center;justify-content:center;
+  background:var(--white);border:2px solid var(--pink-soft);border-radius:999px;padding:12px 24px;
+  font-size:clamp(1.3rem,4.5vw,1.9rem);font-weight:600;overflow-wrap:anywhere;box-shadow:0 8px 20px rgba(248,10,106,.1)}
+.display.rolling{color:var(--pink);border-color:var(--pink)}
+.display.idle{font-size:1.05rem;font-weight:400}
+
+/* ===== Botões ===== */
+button{font:600 1rem var(--sans);cursor:pointer;border-radius:999px;padding:12px 22px;border:2px solid var(--pink);background:var(--white);color:var(--pink-dark)}
+button:hover:not(:disabled){background:var(--pink-line)}
+button.primary{background:var(--pink);color:var(--white);width:100%;box-shadow:0 10px 22px rgba(248,10,106,.3);font-size:1.2rem;padding:16px}
+button.primary:hover:not(:disabled){background:var(--pink-dark)}
+button.small{font-size:.85rem;padding:8px 16px}
+button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--pink-dark);outline-offset:2px}
+
+/* ===== Painel ===== */
+h2{font-family:var(--script);color:var(--pink);font-size:2rem;text-align:center;margin-bottom:12px}
+h3{color:var(--pink-dark);font-size:1rem;margin:20px 0 8px}
+label{display:block;font-weight:500;margin-bottom:6px}
+textarea{width:100%;min-height:220px;resize:vertical;font:400 1rem/1.6 var(--sans);color:var(--text);
+  border:2px solid var(--pink-line);border-radius:16px;padding:12px 14px;background:var(--bg)}
+textarea:focus{border-color:var(--pink);outline:none}
+.info{font-size:.9rem;margin:8px 0}
+.check{display:flex;gap:8px;align-items:center;font-weight:400;font-size:.95rem;margin:8px 0}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--pink);flex:none}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+ol{padding-left:22px;font-size:.95rem;line-height:1.7;overflow-wrap:anywhere}
+
+/* ===== Vencedora ===== */
+.overlay{position:fixed;inset:0;background:rgba(90,32,57,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}
+.winner{background:var(--bg);border:5px solid var(--pink);border-radius:32px;text-align:center;padding:32px 24px;width:min(100%,520px);max-height:100%;overflow:auto;animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+.winner .heart{font-size:3.5rem;color:var(--pink);line-height:1;animation:beat 1s ease-in-out infinite}
+.winner p{font-size:1.1rem}
+.winner .name{font-family:var(--script);color:var(--pink);font-size:clamp(2.4rem,11vw,4.2rem);line-height:1.2;margin:8px 0;overflow-wrap:anywhere}
+.winner .actions{margin-top:20px}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:11}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes beat{50%{transform:scale(1.18)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
+/* ===== Roleta ===== */
+.wheel-box{position:relative;width:min(100%,520px);aspect-ratio:1;margin:18px auto 0}
+.ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.wheel-inner{position:absolute;inset:7.5%}
+#wheel{display:block;width:100%;height:100%;border-radius:50%;box-shadow:0 18px 40px rgba(248,10,106,.2)}
+.pointer{position:absolute;width:13%;top:-5%;left:50%;transform:translateX(-50%);z-index:1;filter:drop-shadow(0 4px 4px rgba(90,32,57,.3))}
+#drawStage{margin-top:16px;max-width:440px}
