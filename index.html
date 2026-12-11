@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sorteio da Cesta | Yeshua Brechó</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<button class="small" id="toggle" aria-controls="admin">Ocultar painel</button>
+
+<header>
+  <img class="logo" src="logo.png" alt="Yeshua Brechó">
+</header>
+
+<main id="main">
+  <section class="stage">
+    <h1>Sorteio da Cesta</h1>
+    <p class="tagline">feito com carinho para as nossas clientes</p>
+    <div class="wheel-box">
+      <svg class="ring" viewBox="0 0 600 600" aria-hidden="true"><g fill="none" stroke="#f80a6a" stroke-linecap="round"><path stroke-width="5" d="M500 95C440 35 370 14 295 15C135 18 16 140 17 302C20 465 145 586 305 584C385 583 455 552 505 500"/><path stroke-width="2" d="M478 68C425 30 360 8 290 9C125 14 8 145 11 305C16 450 120 570 270 588"/><path stroke-width="1.5" d="M60 430C110 525 200 578 310 578C380 576 440 552 488 515"/></g><path transform="translate(527 112) rotate(-12) scale(0.26) translate(-50 -50)" fill="#fc96be" d="M50 88C20 68 4 50 4 31C4 16 15 7 28 7c9 0 18 5 22 15C54 12 63 7 72 7c13 0 24 9 24 24c0 19-16 37-46 57z"/><path transform="translate(558 170) rotate(10) scale(0.58) translate(-50 -50)" fill="#f80a6a" d="M50 88C20 68 4 50 4 31C4 16 15 7 28 7c9 0 18 5 22 15C54 12 63 7 72 7c13 0 24 9 24 24c0 19-16 37-46 57z"/><path transform="translate(581 262) rotate(-8) scale(0.36) translate(-50 -50)" fill="#fc96be" d="M50 88C20 68 4 50 4 31C4 16 15 7 28 7c9 0 18 5 22 15C54 12 63 7 72 7c13 0 24 9 24 24c0 19-16 37-46 57z"/><path transform="translate(572 345) rotate(14) scale(0.18) translate(-50 -50)" fill="#f80a6a" d="M50 88C20 68 4 50 4 31C4 16 15 7 28 7c9 0 18 5 22 15C54 12 63 7 72 7c13 0 24 9 24 24c0 19-16 37-46 57z"/><path transform="translate(580 396) rotate(-14) scale(0.44) translate(-50 -50)" fill="#fc96be" d="M50 88C20 68 4 50 4 31C4 16 15 7 28 7c9 0 18 5 22 15C54 12 63 7 72 7c13 0 24 9 24 24c0 19-16 37-46 57z"/><path transform="translate(545 455) rotate(8) scale(0.3) translate(-50 -50)" fill="#f80a6a" d="M50 88C20 68 4 50 4 31C4 16 15 7 28 7c9 0 18 5 22 15C54 12 63 7 72 7c13 0 24 9 24 24c0 19-16 37-46 57z"/><path transform="translate(526 498) rotate(-5) scale(0.16) translate(-50 -50)" fill="#fc96be" d="M50 88C20 68 4 50 4 31C4 16 15 7 28 7c9 0 18 5 22 15C54 12 63 7 72 7c13 0 24 9 24 24c0 19-16 37-46 57z"/><circle cx="535" cy="140" r="4" fill="#f80a6a"/><circle cx="588" cy="215" r="5" fill="#fc96be"/><circle cx="568" cy="300" r="4" fill="#f80a6a"/><circle cx="591" cy="315" r="3" fill="#fc96be"/><circle cx="555" cy="420" r="5" fill="#f80a6a"/><circle cx="578" cy="445" r="3" fill="#f80a6a"/><circle cx="505" cy="125" r="3" fill="#fc96be"/></svg>
+      <div class="wheel-inner">
+      <svg class="pointer" viewBox="0 0 100 100" aria-hidden="true"><path fill="#c90555" stroke="#fff" stroke-width="7" d="M50 88C20 68 4 50 4 31C4 16 15 7 28 7c9 0 18 5 22 15C54 12 63 7 72 7c13 0 24 9 24 24c0 19-16 37-46 57z"/></svg>
+      <canvas id="wheel" width="800" height="800" role="img" aria-label="Roleta com os nomes das participantes"></canvas>
+      </div>
+    </div>
+    <div class="display idle" id="display">Quem será que vai levar? 💕</div>
+    <button class="primary" id="drawStage" hidden>Girar a roleta 🎁</button>
+  </section>
+
+  <section class="card" id="admin">
+    <svg class="hanger" viewBox="0 0 160 80" aria-hidden="true"><path fill="none" stroke="#fc96be" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M72 14c1-12 20-11 18 1c-1 7-10 8-10 18C60 46 34 52 14 60c-9 4-7 12 3 11c22-3 38-22 63-22s41 19 63 22c10 1 12-7 3-11c-20-8-46-14-66-27"/><path transform="translate(80 46) rotate(0) scale(0.18) translate(-50 -50)" fill="#fc96be" d="M50 88C20 68 4 50 4 31C4 16 15 7 28 7c9 0 18 5 22 15C54 12 63 7 72 7c13 0 24 9 24 24c0 19-16 37-46 57z"/></svg>
+    <h2>Painel administrativo</h2>
+    <label for="names">Participantes (um nome por linha)</label>
+    <textarea id="names" placeholder="Maria Silva&#10;Ana Souza&#10;Juliana Santos"></textarea>
+    <p class="info" id="count" aria-live="polite"></p>
+    <label class="check"><input type="checkbox" id="unique"> Nomes repetidos concorrem uma vez só</label>
+    <button class="primary" id="draw">Girar a roleta 🎁</button>
+    <div class="actions">
+      <button class="small" id="clear">Limpar lista</button>
+    </div>
+    <div id="historyBox" hidden>
+      <h3>Resultados anteriores</h3>
+      <ol id="history"></ol>
+      <div class="actions"><button class="small" id="clearHistory">Apagar resultados</button></div>
+    </div>
+  </section>
+</main>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="winnerName" hidden>
+  <div class="winner">
+    <div class="heart">♥</div>
+    <p>Parabéns! A cesta é de</p>
+    <div class="name" id="winnerName"></div>
+    <div class="actions" style="justify-content:center">
+      <button id="close">Fechar</button>
+      <button id="remove">Tirar da lista</button>
+    </div>
+  </div>
+</div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<script src="script.js"></script>
+</body>
+</html>
